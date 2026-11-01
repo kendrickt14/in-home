@@ -451,8 +451,13 @@
     async function fetchHourlyWeather() {
         try {
             const lat = userLat || 22.3193; const lng = userLng || 114.1694;
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&hourly=temperature_2m,precipitation_probability,weather_code&forecast_hours=12&timezone=Asia%2FHong_Kong`;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m&hourly=temperature_2m,precipitation_probability,weather_code&forecast_hours=12&timezone=Asia%2FHong_Kong`;
             const res = await fetch(url, { cache: "no-store" }).then(r => r.json());
+            if (res && res.current && res.current.temperature_2m !== undefined) {
+                const tempEl = document.getElementById('temperature');
+                tempEl.textContent = `${Math.round(res.current.temperature_2m)}°C`;
+                tempEl.setAttribute('data-source', 'gps');
+            }
             if (res && res.hourly && res.hourly.time) {
                 const now = new Date();
                 let mappedHours = [];
