@@ -1,5 +1,5 @@
 // Version: 1.0.55
-const CACHE_NAME = 'inhome-cache-v1.0.46';
+const CACHE_NAME = 'inhome-cache-v1.0.47';
 
 self.addEventListener('install', (e) => {
     self.skipWaiting(); // Force the waiting service worker to become the active service worker.
