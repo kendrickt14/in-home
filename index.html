@@ -117,12 +117,12 @@
             font-size: clamp(5.5rem, 15vw, 11rem); font-weight: 600; line-height: 1; color: #FFFFFF;
         }
         .cw-hero-warnings {
-            display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 24px;
+            display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 0;
         }
         .cw-warn-icon {
-            height: clamp(54px, 9vw, 84px); width: auto;
+            height: clamp(5.5rem, 15vw, 11rem); width: auto;
             filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
-            border-radius: 8px;
+            border-radius: 12px;
         }
         .cw-warn-badge {
             background: rgba(220, 38, 38, 0.45); border: 1px solid rgba(248, 113, 113, 0.65);
@@ -134,10 +134,10 @@
         .forecast-card { 
             background: var(--glass-card); border: 1px solid var(--glass-border); border-radius: 16px; 
             padding: 15px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; 
-            flex: 1; min-width: 140px; backdrop-filter: blur(10px); 
+            flex: 0 1 clamp(180px, 28vw, 320px); min-width: 140px; backdrop-filter: blur(10px); 
         }
-        .fc-date { font-size: clamp(0.9rem, 2vw, 1.3rem); font-weight: 600; margin-bottom: 2px; line-height: 1.1; color: #FFFFFF; }
-        .fc-week { font-size: clamp(0.8rem, 1.8vw, 1.1rem); font-weight: 500; margin-bottom: 10px; color: #FFFFFF; }
+        .fc-date { font-size: clamp(1.1rem, 2.4vw, 1.55rem); font-weight: 700; margin-bottom: 2px; line-height: 1.15; color: #FFFFFF; }
+        .fc-week { font-size: clamp(0.95rem, 2vw, 1.28rem); font-weight: 600; margin-bottom: 10px; color: #FFFFFF; }
         .fc-icon { width: clamp(35px, 6vw, 50px); height: auto; margin-bottom: 10px; }
         .fc-temp { font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 600; color: #FFFFFF; }
 
@@ -162,19 +162,20 @@
 
         /* News Page Specifics */
         .news-title-row { 
-            font-size: clamp(1.35rem, 2.8vw, 2.05rem); font-weight: 600; line-height: 1.35; width: 100%; max-width: 1400px;
+            font-size: clamp(1.6rem, 3.3vw, 2.4rem); font-weight: 600; line-height: 1.35; width: 100%; max-width: 1400px;
             background: var(--glass-card); border: 1px solid var(--glass-border); border-radius: 16px; 
             padding: 14px 24px; margin: 0 auto 8px auto; backdrop-filter: blur(14px); 
             text-align: left; text-shadow: var(--text-glow); color: #FFFFFF;
             overflow: hidden; word-break: break-word;
         }
         .news-tc-line {
+            font-size: clamp(1.6rem, 3.3vw, 2.4rem); font-weight: 700; line-height: 1.32;
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
             overflow: hidden; text-overflow: ellipsis; width: 100%;
         }
         .news-en-line {
-            font-size: clamp(1rem, 2vw, 1.42rem); font-weight: 500; line-height: 1.35;
-            color: rgba(255, 255, 255, 0.85); margin-top: 5px; width: 100%;
+            font-size: clamp(0.95rem, 1.8vw, 1.28rem); font-weight: 500; line-height: 1.35;
+            color: rgba(255, 255, 255, 0.85); margin-top: 6px; width: 100%;
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
             overflow: hidden; text-overflow: ellipsis;
         }
@@ -199,7 +200,7 @@
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             text-shadow: var(--text-glow);
         }
-        .env-label { font-size: clamp(1.3rem, 2.5vw, 1.85rem); font-weight: 600; color: #93C5FD; margin-bottom: 18px; }
+        .env-label { font-size: clamp(1.45rem, 2.8vw, 2.1rem); font-weight: 700; color: #93C5FD; margin-bottom: 18px; }
         .env-val { font-size: clamp(3.8rem, 8.5vw, 6.5rem); font-weight: 600; line-height: 1.05; color: #FFFFFF; }
         .env-sub { font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 600; margin-top: 12px; padding: 6px 16px; border-radius: 12px; }
         .aqhi-low { background: rgba(16, 185, 129, 0.3); color: #6EE7B7; border: 1px solid rgba(52, 211, 153, 0.4); }
@@ -216,19 +217,23 @@
 
         /* Traffic & Tunnel Status Slide */
         .traffic-row {
-            font-size: clamp(1.55rem, 3.4vw, 2.4rem); font-weight: 600; line-height: 1.38;
             width: 100%; max-width: 1400px; background: var(--glass-card);
             border: 1px solid var(--glass-border); border-radius: 18px;
-            padding: 20px 28px; margin: 0 auto 10px auto; backdrop-filter: blur(14px);
+            padding: 24px 32px; margin: 0 auto; backdrop-filter: blur(14px);
             text-align: left; text-shadow: var(--text-glow); color: #FFFFFF;
-            display: flex; flex-direction: column; gap: 8px;
+            display: flex; flex-direction: column; gap: 14px;
+            max-height: calc(100vh - 180px); overflow-y: auto;
         }
-        .traffic-text {
-            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-            overflow: hidden; text-overflow: ellipsis; word-break: break-word;
+        .traffic-text-tc {
+            font-weight: 700; line-height: 1.5; word-break: break-word; color: #FFFFFF;
+        }
+        .traffic-text-en {
+            font-weight: 500; line-height: 1.45; word-break: break-word;
+            color: rgba(255, 255, 255, 0.85);
+            border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 12px;
         }
         .traffic-tag {
-            display: inline-block; font-size: clamp(0.95rem, 1.8vw, 1.25rem); font-weight: 600; padding: 3px 12px;
+            display: inline-block; font-size: clamp(0.95rem, 1.8vw, 1.25rem); font-weight: 600; padding: 4px 14px;
             border-radius: 8px; background: rgba(245, 158, 11, 0.3); color: #FCD34D;
             border: 1px solid rgba(251, 191, 36, 0.4); width: fit-content;
         }
@@ -254,14 +259,19 @@
             display: flex; align-items: center; justify-content: space-between; gap: 20px; 
         }
         .route-ident-block { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+        .route-num-col {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            width: 160px; flex-shrink: 0; gap: 6px;
+        }
         .route-badge { 
             color: #FFFFFF !important; 
             font-weight: 600; font-size: clamp(2.5rem, 6vw, 3.5rem); line-height: 0.9; 
-            width: 160px; text-align: center; padding: 0; background: none; flex-shrink: 0; 
+            width: 100%; text-align: center; padding: 0; background: none; 
         }
+        .route-num-col .op-pill { margin-right: 0; }
         .dest-col { display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
-        .dest-tc { font-size: 1.6rem; font-weight: 600; white-space: nowrap; color: #FFFFFF; } 
-        .dest-en { font-size: 1rem; white-space: nowrap; color: #FFFFFF; opacity: 1; }
+        .dest-tc { font-size: 1.95rem; font-weight: 700; white-space: nowrap; color: #FFFFFF; }
+        .dest-en { font-size: 0.95rem; white-space: nowrap; color: rgba(255, 255, 255, 0.88); }
         .stop-spec-box { margin-top: 4px; font-size: 0.85rem; color: #FFFFFF; opacity: 1; }
 
         /* Aligned 2-Row Timeline */
@@ -295,7 +305,8 @@
             
             .kiosk-card-route { flex-direction: column; align-items: stretch; gap: 10px; padding: 0.8rem 1rem; }
             .route-ident-block { width: 100%; gap: 12px; justify-content: flex-start; }
-            .route-badge { width: 105px; text-align: left; font-size: 2.2rem; }
+            .route-num-col { width: 105px; align-items: flex-start; gap: 4px; }
+            .route-badge { width: 100%; text-align: left; font-size: 2.2rem; }
             .dest-tc { font-size: 1.3rem; }
             .arrivals-timeline { width: 100%; justify-content: flex-start; padding: 4px 0; }
             .arrival-node { min-width: 115px; padding: 10px 8px; }
@@ -448,15 +459,15 @@
         setInterval(() => { 
             applyNightDimCheck();
             fetchHKOWeather(); fetchForecast(); fetchStocks(); fetchMarketOverview(); fetchHourlyWeather(); fetchLocalWeatherText();
-        }, 60000); 
+        }, 15000); 
 
         setInterval(() => {
             fetchNews(); fetchTrafficNews(); fetchAQHI();
-        }, 300000); 
+        }, 30000); 
 
         setInterval(async () => {
             if(userLat && userLng) await fetchAndAggregateRouteFeeds();
-        }, 60000); 
+        }, 10000); 
 
         window.addEventListener('resize', () => {
             const newCount = getDynamicItemsPerPage();
@@ -578,9 +589,22 @@
         'WFNTSA': 'ntfl' 
     };
 
+    async function fetchJsonWithProxyFallback(url) {
+        try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (res.ok) return await res.json();
+        } catch (e) {}
+        try {
+            const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+            const res = await fetch(proxyUrl, { cache: "no-store" });
+            if (res.ok) return await res.json();
+        } catch (e) {}
+        return null;
+    }
+
     async function fetchHKOWeather() {
         try {
-            const weatherRes = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc').then(r => r.json());
+            const weatherRes = await fetchJsonWithProxyFallback('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc');
             if (weatherRes && weatherRes.icon && weatherRes.icon.length > 0) {
                 const iconCode = weatherRes.icon[0];
                 const iconSrc = `https://www.hko.gov.hk/images/wxicon/pic${iconCode}.png`;
@@ -592,13 +616,19 @@
                 const obsTemp = weatherRes.temperature.data.find(t => t.place === "香港天文台") || weatherRes.temperature.data[0];
                 if (obsTemp) document.getElementById('temperature').textContent = `${obsTemp.value}°C`;
             }
-            if (weatherRes && weatherRes.humidity && weatherRes.humidity.data && weatherRes.humidity.data[0]) {
-                envData.humidity = weatherRes.humidity.data[0].value;
+            if (weatherRes && weatherRes.humidity && Array.isArray(weatherRes.humidity.data) && weatherRes.humidity.data.length > 0) {
+                const humVal = weatherRes.humidity.data[0].value;
+                if (humVal !== undefined && humVal !== null && humVal !== '') {
+                    envData.humidity = humVal;
+                }
             }
-            if (weatherRes && weatherRes.uvindex && weatherRes.uvindex.data && weatherRes.uvindex.data[0]) {
-                envData.uv = weatherRes.uvindex.data[0].value;
-                envData.uvDesc = weatherRes.uvindex.data[0].desc || '';
-            } else {
+            if (weatherRes && weatherRes.uvindex && typeof weatherRes.uvindex === 'object' && Array.isArray(weatherRes.uvindex.data) && weatherRes.uvindex.data.length > 0) {
+                const uvVal = weatherRes.uvindex.data[0].value;
+                if (uvVal !== undefined && uvVal !== null && uvVal !== '') {
+                    envData.uv = uvVal;
+                    envData.uvDesc = weatherRes.uvindex.data[0].desc || '';
+                }
+            } else if (envData.uv === null) {
                 envData.uv = 0;
                 envData.uvDesc = '低 Low';
             }
@@ -625,7 +655,8 @@
                             warningContainer.appendChild(span);
                         };
                         warningContainer.appendChild(img);
-                        currentWarnHTML += `<img src="${imgSrc}" class="cw-warn-icon" title="${warn.name}" alt="${warn.name}" onerror="this.outerHTML='<span class=\'cw-warn-badge\'>${warn.name}</span>'" />`;
+                        const hkoEnSrc = `https://www.hko.gov.hk/en/wxinfo/dailywx/images/${iconName}.gif`;
+                        currentWarnHTML += `<img src="${imgSrc}" class="cw-warn-icon" title="${warn.name}" alt="${warn.name}" onerror="if(!this.dataset.triedEn){this.dataset.triedEn='1';this.src='${hkoEnSrc}';}else{this.outerHTML='<span class=\'cw-warn-badge\'>${warn.name}</span>';}" />`;
                     }
                 });
             }
@@ -680,7 +711,7 @@
     async function fetchHourlyWeather() {
         try {
             const lat = userLat || 22.3193; const lng = userLng || 114.1694;
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code&hourly=temperature_2m,precipitation_probability,weather_code&forecast_hours=12&timezone=Asia%2FHong_Kong`;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,uv_index&hourly=temperature_2m,precipitation_probability,weather_code&forecast_hours=12&timezone=Asia%2FHong_Kong`;
             const res = await fetch(url, { cache: "no-store" }).then(r => r.json());
             if (res && res.current && res.current.temperature_2m !== undefined) {
                 const tempEl = document.getElementById('temperature');
@@ -696,6 +727,12 @@
                 else if ([95, 96, 99].includes(cCode)) { cIcon = "⚡"; cText = "雷暴 Thunderstorm"; }
                 currentWeatherEmoji = cIcon;
                 const hum = res.current.relative_humidity_2m !== undefined ? ` · 濕度 ${res.current.relative_humidity_2m}%` : '';
+                if (envData.humidity === null && res.current.relative_humidity_2m !== undefined) {
+                    envData.humidity = Math.round(res.current.relative_humidity_2m);
+                }
+                if ((envData.uv === null || envData.uv === 0) && res.current.uv_index !== undefined && res.current.uv_index !== null) {
+                    envData.uv = Math.round(res.current.uv_index * 10) / 10;
+                }
                 const feels = res.current.apparent_temperature !== undefined ? ` · 體感 ${Math.round(res.current.apparent_temperature)}°C` : '';
                 currentWeatherDesc = `${cText}${hum}${feels}`;
             }
@@ -1164,23 +1201,10 @@
         }
     }
 
-    function summarizeTrafficMessage(raw) {
-        let clean = raw.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-        // Skip generic app promo announcements
-        if (clean.includes('香港出行易') || clean.includes('HKeMobility') || clean.includes('智方便')) return '';
-        // Take the core first sentence/clause before verbose schedule/website boilerplate
-        let firstSentence = clean.split(/[。！？]/)[0].trim();
-        if (!firstSentence) firstSentence = clean;
-        // Strip verbose TD prefixes like "運輸署接獲港鐵公司通知，" or "運輸署宣布，"
-        firstSentence = firstSentence
-            .replace(/^運輸署接獲[^，,]+[，,]/, '')
-            .replace(/^運輸署(宣布|提醒市民|表示)[，,：:]?/, '')
-            .replace(/^因應[^，,]+[，,]/, '')
-            .trim();
-        if (firstSentence.length > 52) {
-            firstSentence = firstSentence.slice(0, 50).replace(/[，,、：:；;]+$/, '') + '…';
-        }
-        return firstSentence ? firstSentence + '。' : '';
+    function cleanTrafficText(raw) {
+        let clean = (raw || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!clean || clean.includes('香港出行易') || clean.includes('HKeMobility') || clean.includes('智方便')) return '';
+        return clean;
     }
 
     async function fetchTrafficNews() {
@@ -1200,16 +1224,24 @@
                     const xmlDoc = new DOMParser().parseFromString(res, "text/xml");
                     const msgs = Array.from(xmlDoc.querySelectorAll("message, item"));
                     let parsed = [];
-                    msgs.forEach(m => {
-                        const body = (m.querySelector("ChinText")?.textContent || m.querySelector("description")?.textContent || m.querySelector("title")?.textContent || m.textContent || '').trim();
+                    for (const m of msgs) {
+                        const rawTc = (m.querySelector("ChinText")?.textContent || m.querySelector("description")?.textContent || m.querySelector("title")?.textContent || '').trim();
+                        const rawEn = (m.querySelector("EngText")?.textContent || '').trim();
                         const dateStr = (m.querySelector("ReferenceDate")?.textContent || m.querySelector("pubDate")?.textContent || '').trim();
-                        const shortText = summarizeTrafficMessage(body);
-                        if (shortText && shortText.length > 4 && !parsed.some(p => p.text === shortText)) {
-                            parsed.push({ text: shortText, time: dateStr });
+                        const textTc = cleanTrafficText(rawTc);
+                        const textEn = cleanTrafficText(rawEn);
+                        if ((textTc || textEn) && !parsed.some(p => p.textTc === textTc && p.textEn === textEn)) {
+                            parsed.push({ textTc, textEn, time: dateStr });
                         }
-                    });
+                    }
                     if (parsed.length > 0) {
-                        trafficData = parsed.slice(0, 6);
+                        const topTraffic = parsed.slice(0, 6);
+                        await Promise.all(topTraffic.map(async (item) => {
+                            if (!item.textEn && item.textTc) {
+                                item.textEn = await translateHeadlineToEn(item.textTc);
+                            }
+                        }));
+                        trafficData = topTraffic;
                         rebuildQueueAndRender();
                         return;
                     }
@@ -1217,7 +1249,11 @@
             }
         }
         if (trafficData.length === 0) {
-            trafficData = [{ text: '全港主要幹道及過海隧道交通大致正常。', time: '運輸署' }];
+            trafficData = [{
+                textTc: '全港主要幹道及過海隧道交通大致正常。',
+                textEn: 'Traffic on major roads and cross-harbour tunnels in Hong Kong is generally normal.',
+                time: '運輸署 Transport Department'
+            }];
             rebuildQueueAndRender();
         }
     }
@@ -1474,7 +1510,9 @@
 
         const trafficBucket = [];
         if (trafficData && trafficData.length > 0) {
-            trafficBucket.push({ type: 'traffic', data: trafficData.slice(0, 2) });
+            trafficData.forEach(item => {
+                trafficBucket.push({ type: 'traffic', data: item });
+            });
         }
 
         // Interleave across buckets (Weather -> Transit -> News -> Finance -> Traffic)
@@ -1552,7 +1590,6 @@
                 <div class="center-layout" style="margin-top: -80px;">
                     <div id="centerLiveTime">${timeString}</div>
                     <div id="centerLiveDate">${tcDate} &nbsp;&nbsp; ${enDate}</div>
-                    <div class="center-weather-row"><div id="centerWeatherWarnings" style="display:flex; gap:10px; align-items:center;">${currentWarnHTML}</div></div>
                 </div>`;
         } 
         else if (page.type === 'currentWeather') {
@@ -1564,7 +1601,6 @@
                         <div class="cw-hero-emoji">${currentWeatherEmoji}</div>
                         <div class="cw-hero-temp">${tempText}</div>
                     </div>
-                    ${currentWarnHTML ? `<div class="cw-hero-warnings">${currentWarnHTML}</div>` : ''}
                 </div>`;
         }
         else if (page.type === 'hourly') {
@@ -1583,30 +1619,46 @@
             mainHeader.style.opacity = '1';
             const tcText = typeof page.data === 'object' ? (page.data.tc || '') : page.data;
             const enText = typeof page.data === 'object' ? (page.data.en || '') : '';
+            const enLen = enText.replace(/<[^>]*>/g, '').length;
+            let enFont = 'clamp(0.85rem, 1.45vw, 1.08rem)';
+            if (enLen > 600) {
+                enFont = 'clamp(0.68rem, 1.05vw, 0.82rem)';
+            } else if (enLen > 380) {
+                enFont = 'clamp(0.74rem, 1.2vw, 0.92rem)';
+            }
             wrapper.innerHTML = `
-                <div class="center-layout" style="justify-content: center; width: 100%; max-width: 1280px; margin: 0 auto; padding: 10px 20px;">
-                    <div style="background: var(--glass-card); border: 1px solid var(--glass-border); border-radius: 16px; padding: 22px 28px; text-align: left; color: #FFFFFF; width: 100%; backdrop-filter: blur(14px); text-shadow: var(--text-glow); overflow-y: auto; max-height: calc(100vh - 180px);">
-                        <div style="color: #93C5FD; font-weight: 700; margin-bottom: 14px; font-size: clamp(1.35rem, 2.8vw, 2rem); border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px;">本港地區天氣預報 / Local Weather Forecast</div>
-                        ${tcText ? `<div style="font-size: clamp(1.05rem, 2.1vw, 1.48rem); line-height: 1.65; word-break: break-word; margin-bottom: ${enText ? '14px' : '0'};">${tcText}</div>` : ''}
-                        ${enText ? `<div style="font-size: clamp(0.95rem, 1.85vw, 1.3rem); line-height: 1.55; color: rgba(255, 255, 255, 0.88); border-top: ${tcText ? '1px solid rgba(255,255,255,0.14)' : 'none'}; padding-top: ${tcText ? '12px' : '0'}; word-break: break-word;">${enText}</div>` : ''}
+                <div class="center-layout" style="justify-content: center; width: 100%; max-width: 100%; margin: 0 auto; padding: 6px 12px;">
+                    <div style="background: var(--glass-card); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px 26px; text-align: left; color: #FFFFFF; width: 100%; backdrop-filter: blur(14px); text-shadow: var(--text-glow); overflow: visible;">
+                        <div style="color: #93C5FD; font-weight: 700; margin-bottom: 10px; font-size: clamp(1.35rem, 2.5vw, 1.9rem); border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 8px;">本港地區天氣預報 / Local Weather Forecast</div>
+                        ${tcText ? `<div style="font-size: clamp(1.2rem, 2.25vw, 1.7rem); font-weight: 600; line-height: 1.48; word-break: break-word; margin-bottom: ${enText ? '10px' : '0'};">${tcText}</div>` : ''}
+                        ${enText ? `<div style="font-size: ${enFont}; line-height: 1.38; color: rgba(255, 255, 255, 0.85); border-top: ${tcText ? '1px solid rgba(255,255,255,0.14)' : 'none'}; padding-top: ${tcText ? '10px' : '0'}; word-break: break-word;">${enText}</div>` : ''}
                     </div>
                 </div>`;
         }
         else if (page.type === 'forecast') {
             mainHeader.style.opacity = '1';
-            let forecastHtml = page.data.map(f => {
+            const cards = page.data.map(f => {
                 const iconSrc = `https://www.hko.gov.hk/images/wxicon/pic${f.ForecastIcon}.png`;
-                const y = parseInt(f.forecastDate.substring(0, 4), 10); const m = parseInt(f.forecastDate.substring(4, 6), 10); const d = parseInt(f.forecastDate.substring(6, 8), 10);
+                const y = parseInt(f.forecastDate.substring(0, 4), 10);
+                const m = parseInt(f.forecastDate.substring(4, 6), 10);
+                const d = parseInt(f.forecastDate.substring(6, 8), 10);
                 const dayEn = daysEnArr[new Date(y, m - 1, d).getDay()];
                 const dateLine1 = `${m}月${d}日 &nbsp;|&nbsp; <span style="font-size: 0.75em; letter-spacing: -0.02em;">${d} ${monthsEn[m - 1]}</span>`;
-                const minT = f.forecastMintemp ? f.forecastMintemp.value : '--'; const maxT = f.forecastMaxtemp ? f.forecastMaxtemp.value : '--';
+                const minT = f.forecastMintemp ? f.forecastMintemp.value : '--';
+                const maxT = f.forecastMaxtemp ? f.forecastMaxtemp.value : '--';
                 return `
                     <div class="forecast-card">
                         <div class="fc-date">${dateLine1}</div><div class="fc-week">(${f.week} ${dayEn})</div>
                         <img src="${iconSrc}" class="fc-icon" /><div class="fc-temp">${minT}° - ${maxT}°</div>
                     </div>`;
-            }).join('');
-            wrapper.innerHTML = `<div class="center-layout" style="flex-direction: row; gap: 15px; flex-wrap: wrap; align-content: center;">${forecastHtml}</div>`;
+            });
+            const row1 = cards.slice(0, 3).join('');
+            const row2 = cards.slice(3, 5).join('');
+            wrapper.innerHTML = `
+                <div class="center-layout" style="flex-direction: column; justify-content: center; gap: 15px; width: 100%; max-width: 1100px; margin: 0 auto; padding: 10px 20px;">
+                    <div style="display: flex; flex-direction: row; justify-content: center; gap: 15px; width: 100%;">${row1}</div>
+                    ${row2 ? `<div style="display: flex; flex-direction: row; justify-content: center; gap: 15px; width: 100%;">${row2}</div>` : ''}
+                </div>`;
         }
 
         else if (page.type === 'envHealth') {
@@ -1625,23 +1677,38 @@
                         </div>
                         <div class="env-card">
                             <div class="env-label">紫外線指數 UV Index</div>
-                            <div class="env-val">${d.uv !== null ? d.uv : '--'}</div>
+                            <div class="env-val">${(d.uv !== null && d.uv !== undefined && d.uv !== '') ? d.uv : '--'}</div>
                         </div>
                         <div class="env-card">
                             <div class="env-label">相對濕度 Humidity</div>
-                            <div class="env-val">${d.humidity !== null ? d.humidity + '%' : '--%'}</div>
+                            <div class="env-val">${(d.humidity !== null && d.humidity !== undefined && d.humidity !== '') ? d.humidity + '%' : '--%'}</div>
                         </div>
                     </div>
                 </div>`;
         }
         else if (page.type === 'traffic') {
             mainHeader.style.opacity = '1';
-            const rowsHtml = page.data.map(item => `
-                <div class="traffic-row">
-                    <span class="traffic-tag">🚦 特別交通消息 · ${item.time || '即時更新'}</span>
-                    <div class="traffic-text">${item.text}</div>
-                </div>`).join('');
-            wrapper.innerHTML = `<div class="center-layout" style="justify-content: center; gap: 14px; width: 100%; max-width: 1400px; margin: 0 auto; padding: 10px 20px;">${rowsHtml}</div>`;
+            const item = Array.isArray(page.data) ? page.data[0] : page.data;
+            const textTc = item?.textTc || item?.text || '';
+            const textEn = item?.textEn || '';
+            const totalLen = textTc.length + textEn.length;
+            let tcFont = 'clamp(1.85rem, 3.4vw, 2.65rem)';
+            let enFont = 'clamp(1.15rem, 2vw, 1.5rem)';
+            if (totalLen > 700) {
+                tcFont = 'clamp(1.45rem, 2.5vw, 1.95rem)';
+                enFont = 'clamp(0.95rem, 1.5vw, 1.15rem)';
+            } else if (totalLen > 400) {
+                tcFont = 'clamp(1.65rem, 2.9vw, 2.25rem)';
+                enFont = 'clamp(1.05rem, 1.75vw, 1.32rem)';
+            }
+            wrapper.innerHTML = `
+                <div class="center-layout" style="justify-content: center; width: 100%; max-width: 100%; margin: 0 auto; padding: 6px 12px;">
+                    <div style="background: var(--glass-card); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px 26px; text-align: left; color: #FFFFFF; width: 100%; backdrop-filter: blur(14px); text-shadow: var(--text-glow); overflow: visible;">
+                        <div style="color: #93C5FD; font-weight: 700; margin-bottom: 10px; font-size: clamp(1.35rem, 2.5vw, 1.9rem); border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 8px;">交通消息 / Traffic News</div>
+                        ${textTc ? `<div style="font-size: ${tcFont}; font-weight: 600; line-height: 1.48; word-break: break-word; margin-bottom: ${textEn ? '10px' : '0'};">${textTc}</div>` : ''}
+                        ${textEn ? `<div style="font-size: ${enFont}; line-height: 1.38; color: rgba(255, 255, 255, 0.85); border-top: ${textTc ? '1px solid rgba(255,255,255,0.14)' : 'none'}; padding-top: ${textTc ? '10px' : '0'}; word-break: break-word;">${textEn}</div>` : ''}
+                    </div>
+                </div>`;
         }
         else if (page.type === 'marketOverview') {
             mainHeader.style.opacity = '1'; const m = page.data;
@@ -1690,9 +1757,12 @@
                 const pinBadge = pinned ? `<span class="pin-pill">📌 PINNED</span>` : '';
                 let identHtml = `
                     <div class="route-ident-block">
-                        <div class="route-badge" style="text-shadow: var(--text-glow);">${line.route}</div>
+                        <div class="route-num-col">
+                            <div class="route-badge" style="text-shadow: var(--text-glow);">${line.route}</div>
+                            <span class="op-pill ${opClass}">${line.company}</span>
+                        </div>
                         <div class="dest-col">
-                            <div class="dest-tc">${pinBadge}<span class="op-pill ${opClass}">${line.company}</span>往 ${line.dest_tc}</div><div class="dest-en">To ${line.dest_en}</div>
+                            <div class="dest-tc">${pinBadge}往 ${line.dest_tc}</div><div class="dest-en">To ${line.dest_en}</div>
                             <div class="stop-spec-box">${line.stopNameTc} (${line.stopNameEn})</div>
                         </div>
                     </div>`;
